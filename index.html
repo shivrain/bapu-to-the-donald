@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BAPU TO THE DONALD — Real Names. Fake Glue. Full Masala.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#160c08;
+    --bg2:#1f110a;
+    --gold:#FFC23C;
+    --gold-deep:#E0991F;
+    --saffron:#FF7A1A;
+    --maroon:#8B1A1A;
+    --red:#D2322D;
+    --cream:#F6E9CE;
+    --green:#0E8A4A;
+    --ink:#0c0704;
+    --dim:rgba(246,233,206,.45);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, rgba(255,122,26,.18), transparent 60%),
+      radial-gradient(900px 600px at 90% 110%, rgba(139,26,26,.30), transparent 60%),
+      linear-gradient(160deg, var(--bg), var(--bg2) 70%, #0d0604);
+    color:var(--cream);
+    font-family:'Oswald',system-ui,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:22px 18px 70px}
+
+  /* ---------- shared ---------- */
+  .screen{display:none;animation:fade .5s ease both}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .display{font-family:'Anton',sans-serif;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+  .deva{font-family:'Tiro Devanagari Hindi',serif}
+  .gold{color:var(--gold)}
+  .narr{font-family:Georgia,'Times New Roman',serif;line-height:1.55;color:#efe2c6}
+
+  /* ---------- title ---------- */
+  .poster{
+    text-align:center;padding:26px 14px 8px;border:2px solid var(--gold-deep);
+    border-radius:18px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(700px 300px at 50% 0%, rgba(255,194,60,.14), transparent 70%),
+      linear-gradient(180deg, rgba(139,26,26,.30), rgba(12,7,4,.2));
+    box-shadow:0 0 0 6px rgba(255,194,60,.06), 0 24px 60px rgba(0,0,0,.5);
+  }
+  .kicker{font-size:clamp(13px,3.4vw,18px);letter-spacing:.45em;color:var(--gold);font-weight:600;margin:0 0 6px}
+  .title-main{font-size:clamp(46px,13vw,128px);margin:2px 0;color:var(--cream);text-shadow:0 3px 0 var(--maroon),0 6px 26px rgba(255,122,26,.35)}
+  .title-main .gold{text-shadow:0 3px 0 #7a4a00,0 6px 26px rgba(255,194,60,.4)}
+  .title-deva{font-size:clamp(20px,6vw,40px);color:var(--gold);margin:4px 0 2px;opacity:.92}
+  .tagline{font-size:clamp(14px,3.8vw,22px);letter-spacing:.18em;color:#ffd98a;margin:14px 0 2px;font-weight:500}
+  .sub2{font-size:clamp(12px,3vw,15px);color:var(--dim);letter-spacing:.12em;margin:2px 0 10px}
+  .rule{height:2px;width:62%;margin:16px auto;background:linear-gradient(90deg,transparent,var(--gold-deep),transparent)}
+
+  .how{background:rgba(12,7,4,.4);border:1px solid rgba(255,194,60,.25);border-radius:14px;padding:16px 18px;margin:18px auto;max-width:680px;text-align:left}
+  .how h3{font-family:'Anton';margin:0 0 8px;letter-spacing:.04em;color:var(--gold);font-size:18px;text-transform:uppercase}
+  .how ol{margin:0;padding-left:20px}
+  .how li{margin:6px 0;font-size:15px;color:#e9dcbf}
+  .how b{color:var(--gold)}
+
+  .btn{
+    font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;
+    border:none;border-radius:12px;padding:16px 30px;font-size:clamp(18px,4.6vw,26px);
+    color:var(--ink);background:linear-gradient(180deg,var(--gold),var(--gold-deep));
+    box-shadow:0 8px 0 #6e4400,0 16px 30px rgba(255,122,26,.3);transition:transform .08s, box-shadow .08s;
+  }
+  .btn:active{transform:translateY(5px);box-shadow:0 3px 0 #6e4400,0 8px 18px rgba(255,122,26,.25)}
+  .btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold-deep);box-shadow:none;font-size:16px;padding:12px 22px}
+  .btn.ghost:active{transform:translateY(2px)}
+  .start-wrap{text-align:center;margin:6px 0 4px}
+
+  /* ---------- HUD ---------- */
+  .hud{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .hud .brand{font-family:'Anton';font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+  .hud .brand .gold{color:var(--gold)}
+  .stats{display:flex;gap:14px;align-items:center;font-size:13px;letter-spacing:.08em}
+  .stat b{font-family:'Anton';color:var(--gold);font-size:18px;display:block;line-height:1}
+  .stat span{color:var(--dim);font-size:11px;letter-spacing:.12em}
+  .secrets-ui{display:flex;gap:6px;font-size:18px;filter:grayscale(1);opacity:.5}
+  .secrets-ui .got{filter:none;opacity:1;text-shadow:0 0 12px var(--gold)}
+
+  /* ---------- chain track ---------- */
+  .track{display:flex;gap:6px;margin:0 0 20px;align-items:center;flex-wrap:wrap}
+  .seg{flex:1 1 0;min-width:18px;height:8px;border-radius:6px;background:rgba(246,233,206,.12);position:relative;transition:.35s}
+  .seg.done{background:linear-gradient(90deg,var(--gold-deep),var(--gold))}
+  .seg.now{background:var(--saffron);box-shadow:0 0 0 0 rgba(255,122,26,.6);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,26,.55)}70%{box-shadow:0 0 0 8px rgba(255,122,26,0)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}}
+
+  /* ---------- node card ---------- */
+  .card{background:linear-gradient(180deg,rgba(31,17,10,.92),rgba(15,9,5,.95));border:1.5px solid rgba(255,194,60,.3);border-radius:18px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .node-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed rgba(255,194,60,.25);padding-bottom:12px;margin-bottom:14px}
+  .node-no{font-family:'Anton';color:var(--saffron);font-size:14px;letter-spacing:.2em}
+  .node-name{font-family:'Anton';text-transform:uppercase;font-size:clamp(28px,7vw,52px);line-height:.95;color:var(--cream);margin:2px 0}
+  .node-tag{color:var(--gold);font-style:italic;font-family:Georgia,serif;font-size:15px;opacity:.9}
+  .setup{font-size:16px;margin:0 0 14px}
+  .q-label{display:inline-block;font-family:'Anton';font-size:12px;letter-spacing:.2em;color:var(--ink);background:var(--gold);padding:4px 12px;border-radius:20px;margin-bottom:10px;text-transform:uppercase}
+  .question{font-size:clamp(18px,4.6vw,24px);font-weight:600;line-height:1.3;margin:0 0 16px;color:#fff5e2}
+
+  .options{display:flex;flex-direction:column;gap:11px}
+  .opt{
+    text-align:left;cursor:pointer;border:1.5px solid rgba(255,194,60,.32);background:rgba(246,233,206,.04);
+    color:var(--cream);border-radius:13px;padding:15px 16px 15px 52px;font-family:'Oswald';font-size:16px;line-height:1.35;
+    position:relative;transition:.14s;
+  }
+  .opt:hover{border-color:var(--gold);background:rgba(255,194,60,.09);transform:translateX(3px)}
+  .opt .pick{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:2px solid var(--gold-deep);display:grid;place-items:center;font-family:'Anton';font-size:14px;color:var(--gold)}
+  .opt.spent{opacity:.4;text-decoration:line-through;cursor:not-allowed;border-style:dotted;transform:none}
+  .opt.spent:hover{transform:none;background:rgba(246,233,206,.04);border-color:rgba(255,194,60,.2)}
+  .opt.correct{border-color:var(--green);background:rgba(14,138,74,.18);animation:popgood .4s}
+  .opt.correct .pick{border-color:var(--green);color:#7fe7a8}
+  .opt.wrongflash{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+  @keyframes popgood{0%{transform:scale(.98)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+  .glue{margin-top:18px;border-top:2px solid var(--green);padding-top:16px;animation:fade .4s both}
+  .glue .stamp{font-family:'Anton';color:#7fe7a8;letter-spacing:.18em;font-size:13px;text-transform:uppercase}
+  .glue p{font-size:16px;margin:8px 0 16px}
+  .glue .next{display:flex;justify-content:flex-end}
+
+  /* hidden glyphs */
+  .glyph{cursor:pointer;opacity:.22;filter:grayscale(.4);font-style:normal;transition:.2s;user-select:none}
+  .glyph:hover{opacity:.8;filter:none}
+
+  /* ---------- modal ---------- */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(8,4,2,.78);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+  .overlay.show{display:flex;animation:fade .25s both}
+  .modal{max-width:560px;width:100%;background:linear-gradient(180deg,#23130b,#140b06);border:2px solid var(--red);border-radius:18px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .3s both}
+  @keyframes rise{from{transform:translateY(24px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .modal .deadend{font-family:'Anton';color:var(--red);letter-spacing:.18em;font-size:13px;text-transform:uppercase}
+  .modal h2{font-family:'Anton';text-transform:uppercase;font-size:clamp(22px,5.5vw,34px);line-height:1;margin:6px 0 12px;color:var(--gold)}
+  .modal p{font-size:16px;margin:0 0 18px}
+  .modal .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .modal .tag{font-size:12px;letter-spacing:.14em;color:var(--dim)}
+
+  /* secret overlay */
+  .modal.secret{border-color:var(--gold);background:linear-gradient(180deg,#2a1c06,#140b06);box-shadow:0 0 60px rgba(255,194,60,.35),0 30px 80px rgba(0,0,0,.6)}
+  .modal.secret .deadend{color:var(--gold)}
+  .secret-badge{font-size:54px;text-align:center;margin:4px 0 6px;text-shadow:0 0 30px var(--gold)}
+
+  /* ---------- win ---------- */
+  .win-head{text-align:center;margin:8px 0 18px}
+  .win-head .display{font-size:clamp(36px,10vw,80px);color:var(--gold);text-shadow:0 3px 0 var(--maroon)}
+  .win-sub{letter-spacing:.16em;color:#ffd98a;font-size:16px;margin-top:6px}
+  .scoreboard{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0 26px}
+  .sc{background:rgba(12,7,4,.5);border:1px solid rgba(255,194,60,.3);border-radius:14px;padding:14px 22px;text-align:center;min-width:120px}
+  .sc b{font-family:'Anton';font-size:30px;color:var(--gold);display:block;line-height:1}
+  .sc span{font-size:12px;letter-spacing:.12em;color:var(--dim)}
+  .credits{counter-reset:c;border-left:2px solid var(--gold-deep);margin:0 0 26px;padding-left:6px}
+  .crow{display:flex;gap:14px;padding:12px 6px;border-bottom:1px dashed rgba(255,194,60,.18);align-items:flex-start}
+  .crow .num{counter-increment:c;font-family:'Anton';color:var(--saffron);min-width:34px;font-size:20px}
+  .crow .num::before{content:counter(c,decimal-leading-zero)}
+  .crow .nm{font-family:'Anton';text-transform:uppercase;color:var(--cream);font-size:18px;line-height:1.05}
+  .crow .gl{font-family:Georgia,serif;font-style:italic;color:#e9dcbf;font-size:14.5px;margin-top:3px}
+  .closer{text-align:center;font-family:Georgia,serif;font-style:italic;font-size:18px;color:#ffd98a;margin:6px 0 24px;line-height:1.5}
+  .win-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  .foot-note{text-align:center;color:var(--dim);font-size:12px;letter-spacing:.1em;margin-top:28px}
+  @media (max-width:560px){
+    .opt{padding-left:48px}
+    .hud{gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ TITLE ============ -->
+  <section id="screen-title" class="screen active">
+    <div class="poster">
+      <p class="kicker">A POWERPOINT-PARTY BLOOD SPORT</p>
+      <h1 class="title-main display">BAPU <span class="gold">→</span> THE&nbsp;DONALD</h1>
+      <div class="title-deva deva">बापू से द डॉनल्ड तक</div>
+      <p class="tagline">REAL NAMES. FAKE GLUE. FULL MASALA.</p>
+      <p class="sub2">10 real people · 1 ridiculous chain · 0 causation</p>
+      <div class="rule"></div>
+      <div class="how">
+        <h3>How to play</h3>
+        <ol>
+          <li>It's a chain of <b>10 real people &amp; events</b>, from the man who shot Gandhi to a reality-TV billionaire in the White House.</li>
+          <li>At every node you get <b>3 ways forward</b>. Only one is the <b>true</b> thread of this (entirely made-up) chain.</li>
+          <li>Pick wrong and you fall into a <b>real rabbit-hole side-story</b> — fake-glue or genuine Bollywood masala, you won't know which. Then try again.</li>
+          <li>Two <b>secret endings</b> are buried in the middle. The room that <i>finds them</i> wins the night. 🦜</li>
+        </ol>
+      </div>
+      <div class="start-wrap"><button class="btn" onclick="startGame()">PULL THE TRIGGER ▸</button></div>
+    </div>
+    <p class="foot-note">Pass the laptop around. Loser pours the next round. Argue every leap.</p>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen">
+    <div class="hud">
+      <div class="brand">BAPU <span class="gold">→</span> DONALD</div>
+      <div class="stats">
+        <div class="stat"><b id="hud-node">1/10</b><span>NODE</span></div>
+        <div class="stat"><b id="hud-masala">0</b><span>MASALA</span></div>
+        <div class="stat"><b id="hud-detours">0</b><span>DETOURS</span></div>
+        <div class="secrets-ui" title="Secret endings">
+          <span id="sec-parrot">🦜</span><span id="sec-pen">🖋️</span>
+        </div>
+      </div>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="card" id="card"><!-- rendered --></div>
+    <p class="foot-note">Heckler's rule: anyone may shout “PROVE IT” — the picker has 20 seconds to defend the leap or drink.</p>
+  </section>
+
+  <!-- ============ WIN ============ -->
+  <section id="screen-win" class="screen">
+    <div class="win-head">
+      <div class="display">YOU MADE IT.</div>
+      <div class="win-sub deva">बापू से द डॉनल्ड तक — 8 नवंबर 2016</div>
+    </div>
+    <div class="scoreboard" id="scoreboard"></div>
+    <h3 class="display" style="text-align:center;font-size:24px;color:var(--gold);letter-spacing:.1em">THE WHOLE INSANE CHAIN</h3>
+    <div class="credits" id="credits"></div>
+    <p class="closer">“Propelled by a stolen jingle, a turmeric tower, a mispronounced greeting,<br>and one man's iron commitment to 4:30&nbsp;a.m. stretching.”</p>
+    <div class="win-actions">
+      <button class="btn" onclick="startGame()">RUN IT AGAIN ▸</button>
+      <button class="btn ghost" onclick="show('screen-title')">BACK TO POSTER</button>
+    </div>
+    <p class="foot-note" id="win-foot"></p>
+  </section>
+
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="deadend" id="modal-kicker">❌ DEAD END</div>
+    <h2 id="modal-title"></h2>
+    <p id="modal-body" class="narr"></p>
+    <div class="foot">
+      <span class="tag" id="modal-tag"></span>
+      <button class="btn ghost" onclick="closeModal()">BACK TO THE CHAIN ↺</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA — 10 real nodes. One true thread each. Two real(ish) detours.
+   ============================================================ */
+const CHAIN = [
+  {
+    no:1, name:"Nathuram Godse", tag:"The man with the Beretta",
+    setup:`30 January 1948, 5:17 p.m. — Godse pumps three rounds into Gandhi, then delivers a courtroom speech so long the judge visibly ages two years. But above all, the man is a creature of <em>routine</em>. His one non-negotiable: 4:30&nbsp;a.m. exercise.`,
+    q:`Which gate did Godse's pre-dawn discipline march him through — and into the rest of this chain?`,
+    options:[
+      {text:`The only park in Pune that unlocked its gate at 4:30 a.m. — run, as it happens, by the RSS.`, correct:true,
+       glue:`He joined for the <b>gate hours</b> and absorbed the ideology by accident — “like a free shampoo sachet taped to the morning newspaper.” The Beretta was personal. The membership was just <i>convenient parking</i>.`},
+      {text:`A 4:30 a.m. yoga class run by a man who could fold himself into a steel tiffin and shut the lid from inside.`, correct:false,
+       side:{t:"THE TIFFIN-BOX GURU", b:`Godse lasted exactly one session, pulled a hamstring reaching for his own ideology, and never went back. The guru went on to invent nothing and radicalise no one. A magnificent human pretzel — and a total cul-de-sac.`, tag:"fake-glue · 100% dead end"}},
+      {text:`The Hindu Mahasabha's competitive debating society.`, correct:false,
+       side:{t:"THE DEBATING SOCIETY", b:`He really did orbit the Mahasabha — but in this telling their debate club disqualified him in round one for “speaking fifty minutes past the buzzer,” a flaw he'd repeat, fatally, in a courtroom. The club later disbanded over a tiebreaker. No throughline.`, tag:"real-ish masala · still a dead end"}},
+    ]
+  },
+  {
+    no:2, name:"The RSS", tag:"Khaki, but make it geopolitics",
+    setup:`The RSS's true power, the game insists, was never politics. It was the <strong>khaki shorts</strong> — starched so aggressively the crease could slice an Alphonso clean in half. 🥭`,
+    q:`That impossible crease demanded an ironer of structural genius. Who pressed it?`,
+    options:[
+      {text:`A young Gujarati volunteer whose ironing was, frankly, load-bearing.`, correct:true,
+       glue:`Promoted through the ranks not for oratory but for a crease you could <b>shave with</b>. The crease came first. The beard — which would later qualify as its own coalition partner — came much, much later.`},
+      {text:`A Nagpur dhobi who pressed 400 shorts a day until his thumbs filed for independence.`, correct:false,
+       side:{t:"THE DHOBI WHO UNIONISED", b:`He organised the washing-ghats, won a 12% raise plus a tea allowance, and retired into well-earned obscurity. A genuinely better outcome for everyone involved — and a complete narrative non-event.`, tag:"fake-glue · dead end"}},
+      {text:`An imported Japanese steam press named “Shinzo.”`, correct:false,
+       side:{t:"SHINZO, THE STEAM PRESS", b:`So precise it achieved sentience and began critiquing volunteers' posture. Lovingly decommissioned; now lives in a Pune museum, still faintly judging visitors. Iconic. Irrelevant.`, tag:"fake-glue · dead end"}},
+    ]
+  },
+  {
+    no:3, name:"Narendra Modi", tag:"The crease incarnate",
+    setup:`From the load-bearing crease rises the man. Now the chain must leap continents — and it will do so, the game decrees, on a <strong>single mango</strong>.`,
+    q:`Which mango launches us off Modi and toward Bollywood?`,
+    options:[
+      {text:`The mango from a “fearless, hard-hitting, definitely-not-staged” interview whose toughest question was: sucking, or slicing?`, correct:true,
+       glue:`Conducted by a certain action hero. The game insists that exact mango was grown on a <b>balcony orchard sixty floors above Worli</b> — which is the only reason we now have to get in the elevator.`},
+      {text:`The very Alphonso the crease bisected one node ago.`, correct:false,
+       side:{t:"THE WOUNDED ALPHONSO", b:`It filed a formal grievance with the Mango Marketing Board demanding hazard pay for all fruit within crease-range. The case is still pending. Delicious. Going nowhere.`, tag:"fake-glue · callback dead end"}},
+      {text:`A diplomatic crate of mangoes sent to soften a foreign leader who turned out to be violently allergic.`, correct:false,
+       side:{t:"MANGO DIPLOMACY", b:`Relations survived; the leader did not attend the buffet. Mango diplomacy is a real branch of statecraft — just a fake branch of <i>this</i> chain.`, tag:"real-ish masala · dead end"}},
+    ]
+  },
+  {
+    no:4, name:"Akshay Kumar", tag:"Khiladi, interviewer, citizen of somewhere",
+    setup:`Akshay conducts the now-legendary mango interview. And the mango in question, the game maintains, was grown on a balcony orchard <strong>sixty floors above Worli</strong>.`,
+    q:`Whose balcony?`,
+    options:[
+      {text:`A 75-storey gold-skinned tower built by Lodha.`, correct:true,
+       glue:`Not just any tower. <b>Trump Tower Mumbai</b> — rising over Worli in solid, suspicious gold. We have arrived at the building.`},
+      {text:`His own Canadian passport, framed on the wall.`, correct:false,
+       side:{t:"THE CANADIAN PASSPORT", b:`For years he held one, kept it framed, and reportedly addressed it directly during stressful scenes for moral support. It has nothing to offer this story except vibes.`, tag:"real masala · dead end"}},
+      {text:`A Khiladi-era stunt rig he never dismantled.`, correct:false,
+       side:{t:"THE STUNT RIG", b:`A contraption of pulleys and regret, now repurposed to dry papads at terminal velocity. Magnificent. Useless.`, tag:"fake-glue · dead end"}},
+    ]
+  },
+  {
+    no:5, name:"Trump Tower Mumbai", tag:"By Lodha · turmeric gold, by decree",
+    setup:`The tower is gold — not for luxury, the game clarifies, but because Lodha lost a staring contest to a <span class="glyph" data-secret="parrot" title="...">🦜</span> and the terms were non-negotiable. The gold is turmeric-based, which is why the whole tower smells faintly of haldi and not one self-respecting Mumbai pigeon will land on it.`,
+    q:`Trump's name is on the tower, but he never lifted a single brick. Who actually arranged them?`,
+    options:[
+      {text:`His real Indian fixer, Kalpesh Mehta of Tribeca.`, correct:true,
+       glue:`The bricks, the deals, the entire Trump-in-India operation — all <b>Kalpesh Mehta</b>. Trump supplied the name; Mehta supplied India.`},
+      {text:`A battalion of forty MBA interns paid entirely in “exposure” and one cold samosa.`, correct:false,
+       side:{t:"THE INTERN BATTALION", b:`They attempted to lay the bricks via a shared Gantt chart. The chart collapsed under its own dependencies; HR was notified; no bricks moved. A tragedy in 9:16.`, tag:"fake-glue · dead end"}},
+      {text:`The parrot. Obviously the parrot.`, correct:false,
+       side:{t:"…THE PARROT?", b:`You're not wrong that the parrot is involved — the parrot is <i>always</i> involved. But it does not lay bricks. It sets <b>terms</b>. Keep your eye on it. 🦜`, tag:"hint · the parrot remembers"}},
+    ]
+  },
+  {
+    no:6, name:"Kalpesh Mehta", tag:"Tribeca · the man who built Trump's India",
+    setup:`Mehta is the fixer who actually built Trump's India — Mumbai, Pune, Gurgaon, Kolkata. But how does a Mumbai developer end up renting the Trump name in the first place?`,
+    q:`Where was the friendship forged?`,
+    options:[
+      {text:`At Wharton — he and Donald Trump Jr. were the only two men on campus who both pronounced “namaste” as “nuh-MOSTLY.”`, correct:true,
+       glue:`A friendship <b>forged entirely in confidence and error</b>. Two men, one shared mispronunciation, a continent of real estate. This is the door to the Trump bloodline.`},
+      {text:`A Davos green room, over a mutual distrust of European cutlery.`, correct:false,
+       side:{t:"THE DAVOS GREEN ROOM", b:`Too many forks, all of them judgemental. A charming, entirely unverifiable bonding moment that leads precisely nowhere.`, tag:"fake-glue · dead end"}},
+      {text:`A “Good Morning 🌅” WhatsApp forward that ricocheted through four uncle-groups.`, correct:false,
+       side:{t:"THE WHATSAPP FORWARD", b:`It departed as a sunrise GIF and arrived, somehow, as a binding business proposal. Beautiful chaos. Not the thread.`, tag:"fake-glue · dead end"}},
+    ]
+  },
+  {
+    no:7, name:"Donald Trump Jr.", tag:"Wharton's other nuh-MOSTLY",
+    setup:`Through Don Jr., the Trump name lands in India and Tribeca's golden towers light up across four cities. And those towers, the game reveals, secretly function as a <strong>bat-signal</strong>.`,
+    q:`Visible to whom?`,
+    options:[
+      {text:`Ambitious uncles. One in particular — in Chicago.`, correct:true,
+       glue:`The glow reaches a Chicago electronics tycoon who reads it as a personal summons. Enter the uncle who decides the fate of American democracy: <b>Shalli Kumar</b>.`},
+      {text:`A flock of bar-headed geese, who recalibrated their 5,000-km migration to circle Worli admiringly.`, correct:false,
+       side:{t:"THE RECALIBRATED GEESE", b:`Ornithologists are thrilled. The geese now detour annually to admire the haldi tower. The chain is not thrilled. Reroute.`, tag:"fake-glue · dead end"}},
+      {text:`A passing UFO, which left a one-star Google review.`, correct:false,
+       side:{t:"THE ONE-STAR REVIEW", b:`“Too much haldi, parking impossible, 1/5.” Cosmically funny, narratively a void.`, tag:"fake-glue · dead end"}},
+    ]
+  },
+  {
+    no:8, name:"Shalli Kumar", tag:"Chicago tycoon · founder, RHC",
+    setup:`Shalli Kumar catches the tower's glow reflected in his gold-plated soldering iron and correctly interprets it as a cosmic instruction to personally involve himself in the fate of American democracy. Then he writes a cheque so large the bank prints it on a <strong>bedsheet</strong>.`,
+    q:`What did he build with it?`,
+    options:[
+      {text:`The Republican Hindu Coalition — and one specific, world-bending Hindi ad.`, correct:true,
+       glue:`The <b>RHC</b>, and the single greatest Indo-American artefact of the century — the ad nobody who saw it has ever fully recovered from.`},
+      {text:`A temple laid out like a circuit board, where devotees boot up rather than bow down.`, correct:false,
+       side:{t:"THE CIRCUIT-BOARD TEMPLE", b:`Still in beta. Occasionally needs a hard reboot during aarti. Not the donation that bent history.`, tag:"fake-glue · dead end"}},
+      {text:`A self-financed biopic of himself, distributed straight to family WhatsApp.`, correct:false,
+       side:{t:"THE STRAIGHT-TO-WHATSAPP BIOPIC", b:`A vertical 9:16 epic seen by three uncles, all of whom wept. Nobody else watched. Reroute.`, tag:"fake-glue · dead end"}},
+    ]
+  },
+  {
+    no:9, name:`“Ab Ki Baar Trump Sarkar”`, tag:"The jingle that ate New Jersey",
+    setup:`A Hindi slogan lifted so cleanly from the BJP that, the instant it aired, an Ogilvy copywriter in Mumbai named <span class="glyph" data-secret="pen" title="...">🖋️</span> felt a sudden, inexplicable chill — and a phantom royalty cheque that would never, ever arrive.`,
+    q:`What did the jingle do next?`,
+    options:[
+      {text:`Ran twenty times a day on every Indian channel in New Jersey until Trump himself began involuntarily humming it in the shower.`, correct:true,
+       glue:`At which point his metamorphosis into the candidate most beloved by Garden State uncles became <b>chemically irreversible</b>. One node left.`},
+      {text:`Nearly won a Cannes Lion that was quietly rescinded mid-ceremony.`, correct:false,
+       side:{t:"THE RESCINDED LION", b:`A juror recognised the tune from a 2014 Lok Sabha campaign and returned the trophy on behalf of an entire copywriting profession. Somewhere, a phantom cheque went unpaid. 🖋️`, tag:"hint · the chill returns"}},
+      {text:`Became an unkillable sangeet staple in Edison, New Jersey.`, correct:false,
+       side:{t:"THE EDISON SANGEET", b:`Now legally classified as “ambient” in Middlesex County. True to life, false to the chain. Back to the shower.`, tag:"real-ish masala · dead end"}},
+    ]
+  },
+  {
+    no:10, name:"Donald Trump", tag:"8 November 2016 · The White House", final:true,
+    setup:`Humming a stolen Hindi jingle in the shower, beloved of every uncle from Edison to Jersey City, the reality-TV billionaire becomes irreversible.`,
+    q:`Stick the landing. Where does a chain that began with a Beretta in Bapu's chest finally crash?`,
+    options:[
+      {text:`The White House. President of the United States.`, correct:true,
+       glue:`<b>Bapu to The Donald.</b> Real names, fake glue, full masala. The dairy did it. The crease did it. The parrot definitely did it.`},
+      {text:`A second season of The Apprentice, mercifully.`, correct:false,
+       side:{t:"SO CLOSE", b:`Tempting. But the jingle had already done its chemical work. There is only one landing this chain was ever going to make. Try again.`, tag:"one true ending remains"}},
+      {text:`Back to selling steaks.`, correct:false,
+       side:{t:"NOT THIS TIMELINE", b:`The steaks were real. The chain is not done with you. Pick the door history actually walked through.`, tag:"one true ending remains"}},
+    ]
+  },
+];
+
+/* final-reveal one-liners */
+const CREDITS = [
+  ["Nathuram Godse","joined the RSS for the 4:30 a.m. gate hours."],
+  ["The RSS","whose khaki crease could halve an Alphonso."],
+  ["Narendra Modi","promoted for ironing that was structurally load-bearing."],
+  ["Akshay Kumar","and the sucking-or-slicing mango interview."],
+  ["Trump Tower Mumbai","turmeric gold, by order of a parrot."],
+  ["Kalpesh Mehta","Trump's fixer — friends with Don Jr. on a shared mispronunciation."],
+  ["Donald Trump Jr.","whose golden towers were a bat-signal for ambitious uncles."],
+  ["Shalli Kumar","the bedsheet-sized cheque and the RHC."],
+  ["“Ab Ki Baar Trump Sarkar”","Piyush Pandey's phantom royalty cheque."],
+  ["Donald Trump","humming it in the shower, all the way to the White House."],
+];
+
+const SECRETS = {
+  parrot:{ emoji:"🦜", t:"THE PARROT ALWAYS WINS",
+    b:`Strip away every famous name and one truth remains: every gold tower, every staring contest, every non-negotiable term traces back to a single, unbothered parrot in a Worli window. Godse, Modi, Trump — pawns. The parrot has outlasted nine administrations and it will outlast this game too. Squawk.` },
+  pen:{ emoji:"🖋️", t:"THE PHANTOM ROYALTY",
+    b:`In a Mumbai office, an Ogilvy copywriter named Piyush Pandey still feels the chill. Every time “Ab Ki Baar” echoes off a New Jersey strip-mall, a royalty cheque is printed in a parallel universe and immediately eaten by a goat. He has earned, by conservative estimate, ₹0. He frames the chill instead. The greatest ad in history never paid for itself.` },
+};
+
+/* ============================================================
+   STATE + ENGINE
+   ============================================================ */
+let idx=0, masala=0, detours=0, secrets={parrot:false,pen:false}, solvedThisNode=false;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function startGame(){
+  idx=0;masala=0;detours=0;secrets={parrot:false,pen:false};
+  updateSecretUI();
+  show('screen-game');
+  renderTrack();renderNode();
+}
+function renderTrack(){
+  const t=document.getElementById('track');t.innerHTML='';
+  for(let i=0;i<CHAIN.length;i++){
+    const s=document.createElement('div');s.className='seg';
+    if(i<idx)s.classList.add('done'); else if(i===idx)s.classList.add('now');
+    t.appendChild(s);
+  }
+}
+function renderNode(){
+  solvedThisNode=false;
+  const n=CHAIN[idx];
+  document.getElementById('hud-node').textContent=(idx+1)+'/10';
+  document.getElementById('hud-masala').textContent=masala;
+  document.getElementById('hud-detours').textContent=detours;
+  const c=document.getElementById('card');
+  let html=`
+    <div class="node-head">
+      <div>
+        <div class="node-no">NODE ${String(n.no).padStart(2,'0')}</div>
+        <div class="node-name">${n.name}</div>
+      </div>
+      <div class="node-tag">${n.tag}</div>
+    </div>
+    <p class="setup narr">${n.setup}</p>
+    <span class="q-label">${n.final?'Final leap':'Your move'}</span>
+    <p class="question">${n.q}</p>
+    <div class="options" id="options"></div>
+    <div id="glue-slot"></div>`;
+  c.innerHTML=html;
+  const opts=document.getElementById('options');
+  n.options.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.dataset.i=i;
+    b.innerHTML=`<span class="pick">${String.fromCharCode(65+i)}</span>${o.text}`;
+    b.onclick=()=>choose(i,b);
+    opts.appendChild(b);
+  });
+  renderTrack();
+  bindGlyphs();
+}
+function choose(i,btn){
+  if(solvedThisNode)return;
+  if(btn.classList.contains('spent'))return;
+  const n=CHAIN[idx], o=n.options[i];
+  if(o.correct){
+    solvedThisNode=true;
+    btn.classList.add('correct');
+    masala+=100;
+    document.getElementById('hud-masala').textContent=masala;
+    document.querySelectorAll('.opt').forEach(b=>{if(b!==btn)b.classList.add('spent')});
+    const slot=document.getElementById('glue-slot');
+    slot.innerHTML=`
+      <div class="glue">
+        <div class="stamp">✓ The thread holds</div>
+        <p class="narr">${o.glue}</p>
+        <div class="next"><button class="btn" id="nextbtn">${n.final?'SEE THE WHOLE CHAIN ▸':'NEXT NODE ▸'}</button></div>
+      </div>`;
+    document.getElementById('nextbtn').onclick=advance;
+    document.getElementById('nextbtn').scrollIntoView({behavior:'smooth',block:'center'});
+  }else{
+    btn.classList.add('wrongflash','spent');
+    setTimeout(()=>btn.classList.remove('wrongflash'),420);
+    detours++;
+    document.getElementById('hud-detours').textContent=detours;
+    openModal(o.side);
+  }
+}
+function advance(){
+  if(idx>=CHAIN.length-1){ winScreen(); return; }
+  idx++; renderNode();
+  document.getElementById('card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---- modal ---- */
+function openModal(side){
+  document.getElementById('modal').classList.remove('secret');
+  document.getElementById('modal-kicker').textContent='❌ DEAD END (but it really kind of happened)';
+  document.getElementById('modal-title').textContent=side.t;
+  document.getElementById('modal-body').innerHTML=side.b;
+  document.getElementById('modal-tag').textContent=side.tag||'';
+  document.getElementById('overlay').classList.add('show');
+}
+function closeModal(){document.getElementById('overlay').classList.remove('show');}
+
+/* ---- secrets ---- */
+function bindGlyphs(){
+  document.querySelectorAll('.glyph').forEach(g=>{
+    g.onclick=()=>unlockSecret(g.dataset.secret);
+  });
+}
+function unlockSecret(key){
+  if(!SECRETS[key])return;
+  if(!secrets[key]){
+    secrets[key]=true;
+    masala+=250;
+    document.getElementById('hud-masala').textContent=masala;
+    updateSecretUI();
+  }
+  const s=SECRETS[key];
+  const m=document.getElementById('modal');
+  m.classList.add('secret');
+  document.getElementById('modal-kicker').innerHTML=`<div class="secret-badge">${s.emoji}</div>★ SECRET ENDING UNLOCKED ★`;
+  document.getElementById('modal-title').textContent=s.t;
+  document.getElementById('modal-body').innerHTML=s.b;
+  document.getElementById('modal-tag').textContent='+250 masala · '+(bothSecrets()?'BOTH SECRETS FOUND — you win the night.':'one more is buried somewhere…');
+  document.getElementById('overlay').classList.add('show');
+}
+function bothSecrets(){return secrets.parrot&&secrets.pen;}
+function updateSecretUI(){
+  document.getElementById('sec-parrot').classList.toggle('got',secrets.parrot);
+  document.getElementById('sec-pen').classList.toggle('got',secrets.pen);
+}
+
+/* ---- win ---- */
+function winScreen(){
+  masala+=200; // landing bonus
+  const sb=document.getElementById('scoreboard');
+  const secCount=(secrets.parrot?1:0)+(secrets.pen?1:0);
+  sb.innerHTML=`
+    <div class="sc"><b>${masala}</b><span>MASALA POINTS</span></div>
+    <div class="sc"><b>${detours}</b><span>DETOURS TAKEN</span></div>
+    <div class="sc"><b>${secCount}/2</b><span>SECRET ENDINGS</span></div>`;
+  const cr=document.getElementById('credits');cr.innerHTML='';
+  CREDITS.forEach(([nm,gl])=>{
+    const r=document.createElement('div');r.className='crow';
+    r.innerHTML=`<div class="num"></div><div><div class="nm">${nm}</div><div class="gl">${gl}</div></div>`;
+    cr.appendChild(r);
+  });
+  let foot='';
+  if(secCount===2)foot='🦜 You found both secret endings. Hang up the laptop — nobody is beating you tonight.';
+  else if(secCount===1)foot='You found one secret ending. One is still buried in the middle. Run it back.';
+  else foot='You took the clean path… but two secret endings are still hidden in the chain. 🦜🖋️';
+  document.getElementById('win-foot').textContent=foot;
+  show('screen-win');
+}
+
+/* close modal on backdrop click / Esc */
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
